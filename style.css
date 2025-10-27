@@ -1,0 +1,140 @@
+/* ===== ESTILOS GENERALES ===== */
+body {
+  background: #f8f3ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  position: relative;
+}
+
+/* ===== MENSAJES INICIALES ===== */
+#mensajeRecuadro {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #d16b6b;
+  font-weight: 600;
+  animation: fadeIn 0.8s ease;
+  margin-bottom: 20px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CORAZONES ANIMADOS ===== */
+.heart {
+  position: absolute;
+  font-size: 1rem;
+  color: #ff6fae;
+  animation: floatUp 3s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-120px) scale(1); }
+}
+
+/* ===== BOTÓN DEL SOBRE ===== */
+#sobreBoton {
+  display: none;
+  background: #ff9aae;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  margin-top: 20px;
+}
+
+#sobreBoton:hover {
+  background: #ff7b94;
+  transform: scale(1.05);
+}
+
+/* ===== SOBRE ===== */
+#sobre {
+  display: none;
+  width: 160px;
+  height: 120px;
+  background: #ffb6c1;
+  position: relative;
+  margin-top: 40px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+#sobre::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 60px solid #ff8fa3;
+  border-radius: 10px 10px 0 0;
+}
+
+#sobre.abierto {
+  transform: translateY(-50px) rotateX(180deg);
+  opacity: 0;
+}
+
+/* ===== CARTA ===== */
+#cartaContainer {
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  position: fixed;
+  inset: 0;
+  background: #f7f3e9;
+  padding: 50px 20px;
+  overflow: visible;
+  z-index: 20;
+}
+
+#cartaContainer.visible {
+  display: flex;
+  animation: fadeIn 1s ease forwards;
+}
+
+#carta {
+  width: 90%;
+  max-width: 700px;
+  background: #fffaf0;
+  border: 2px solid #e6c8a5;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  font-family: "Dancing Script", cursive;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: #4a3c28;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  word-break: keep-all; /* evita que las palabras se rompan a la mitad */
+  white-space: pre-wrap; /* respeta saltos de línea y espacios */
+}
+
+/* animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
